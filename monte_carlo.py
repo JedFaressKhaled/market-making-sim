@@ -44,7 +44,7 @@ if __name__ == "__main__":
 
     os.makedirs("figures", exist_ok=True)
     plt.tight_layout()
-    plt.savefig("figures/pnl_hist_comparaison.png", dpi=150)
+    plt.savefig("figures/pnl_hist_comparison.png", dpi=150)
 
     plt.close()
 
