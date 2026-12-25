@@ -1,6 +1,6 @@
 import numpy as np
 
-def simulate_naive(delta, s0=100, T=1, dt=0.005, sigma=2, A=140, k=1.5, seed=None):
+def simulate_naive(delta, kappa=0, s0=100, T=1, dt=0.005, sigma=2, A=140, k=1.5, seed=None):
     rng = np.random.default_rng(seed)
     n_steps = int(round(T/dt))
     Z = rng.standard_normal(n_steps)
@@ -24,9 +24,11 @@ def simulate_naive(delta, s0=100, T=1, dt=0.005, sigma=2, A=140, k=1.5, seed=Non
         q[i+1] = q[i]
         cash[i+1] = cash[i]
         if Ua < p:
+            mid[i+1] += kappa
             q[i+1] -= 1
             cash[i+1] += ask[i]
         if Ub < p:
+            mid[i+1] -= kappa
             q[i+1] += 1
             cash[i+1] -= bid[i]
     bid[-1] = mid[-1] - delta
@@ -34,7 +36,7 @@ def simulate_naive(delta, s0=100, T=1, dt=0.005, sigma=2, A=140, k=1.5, seed=Non
     pnl = cash + q * mid
     return {"t": t, "mid": mid, "bid": bid, "ask": ask, "q": q, "cash": cash, "pnl": pnl} 
 
-def simulate_as(gamma, s0=100, T=1, dt=0.005, sigma=2, A=140, k=1.5, seed=None):
+def simulate_as(gamma, kappa=0, s0=100, T=1, dt=0.005, sigma=2, A=140, k=1.5, seed=None):
     rng = np.random.default_rng(seed)
     n_steps = int(round(T/dt))
     Z = rng.standard_normal(n_steps)
@@ -64,9 +66,11 @@ def simulate_as(gamma, s0=100, T=1, dt=0.005, sigma=2, A=140, k=1.5, seed=None):
         q[i+1] = q[i]
         cash[i+1] = cash[i]
         if Ua < p_a:
+            mid[i+1] += kappa
             q[i+1] -= 1
             cash[i+1] += ask[i]
         if Ub < p_b:
+            mid[i+1] -= kappa
             q[i+1] += 1
             cash[i+1] -= bid[i]
     r[-1] = mid[-1] - q[-1]*gamma*(sigma**2)*(T-t[-1])
