@@ -1,7 +1,10 @@
+"""Unit tests for simulator.py (run with: pytest)."""
+
 import numpy as np
 import simulator as sim
 
 def test_seed():
+    """The same seed must give identical results."""
     seed = 67
     result_1 = sim.simulate_naive(0.75, seed=seed)
     result_2 = sim.simulate_naive(0.75, seed=seed)
@@ -16,6 +19,7 @@ def test_seed():
             np.testing.assert_array_equal(result_3[key], result_4[key])
 
 def test_q_step_increment():
+    """Inventory can only change by -1, 0 or +1 per step."""
     data_naive = sim.simulate_naive(0.75, seed=42)
     q_naive = data_naive["q"]
 
@@ -29,6 +33,7 @@ def test_q_step_increment():
     assert np.all(np.isin(diffs2, [-1, 0, 1])), f"Found invalid steps: {diffs2[~np.isin(diffs2, [-1, 0, 1])]}"
 
 def test_pnl_formula():
+    """PnL must equal cash + q * mid at every step."""
     data_naive = sim.simulate_naive(0.75, seed=42)
     pnl_naive = data_naive["pnl"]
     cash_naive = data_naive["cash"]
@@ -45,6 +50,7 @@ def test_pnl_formula():
     np.testing.assert_allclose(pnl_as, cash_as + q_as*mid_as)
 
 def test_zero_intensity_gives_zero_pnl():
+    """With no order arrivals (A = 0) the PnL must stay exactly 0."""
     data_naive = sim.simulate_naive(0.75, A=0, seed=42)
     pnl_naive = data_naive["pnl"]
 

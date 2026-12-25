@@ -1,8 +1,11 @@
+"""Plot a single simulated run (mid, quotes, inventory, PnL) for each strategy."""
+
 import matplotlib.pyplot as plt
 import numpy as np
 import simulator as sim
 
 def plot_run(data, title, filename):
+    """Plot mid/bid/ask (and reservation price if present), inventory and PnL for one run, and save it."""
     plt.figure(figsize=(12, 10))
 
     plt.subplot(311)
@@ -28,7 +31,7 @@ def plot_run(data, title, filename):
     plt.tick_params(labelsize=18)
     plt.title('The profit and loss (PnL) over time', fontsize = 18)
 
-    if "r" in data:   # only A–S has a reservation price
+    if "r" in data:
         plt.subplot(311)
         plt.plot(data["t"], data["r"], "--", label="Reservation price")
         plt.legend()

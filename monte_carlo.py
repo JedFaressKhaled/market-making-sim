@@ -1,9 +1,12 @@
+"""Monte Carlo experiments: naive vs Avellaneda-Stoikov comparison and risk-aversion (gamma) sweep."""
+
 import matplotlib.pyplot as plt
 import numpy as np
 import simulator as sim
 import os
 
 def thousand_runs(name, function, parameter, **kwargs):
+    """Run a strategy on seeds 0-999, print summary statistics, and return the final PnLs and inventories."""
     n_runs = 1000
     final_pnl = np.zeros(n_runs)
     final_q = np.zeros(n_runs)
@@ -29,16 +32,6 @@ def thousand_runs(name, function, parameter, **kwargs):
 if __name__ == "__main__":
     pnl_naive, q_naive = thousand_runs("Naive", sim.simulate_naive, 0.75)
     pnl_as, q_as = thousand_runs("A-S", sim.simulate_as, 0.1)
-
-#OUTPUT:
-#
-#Naive
-# Mean PnL | Std PnL | Mean |q_T| | Std q_T | Ratio mean/std of PnL
-#  68.16   |  12.78  |    6.48    |  8.08   |         5.33
-#
-#A-S
-# Mean PnL | Std PnL | Mean |q_T| | Std q_T | Ratio mean/std of PnL
-#  64.76   |   6.79  |    2.34    |  2.93   |         9.53
 
     plt.figure(figsize = (15,7))
     bins = np.linspace(min(pnl_naive.min(), pnl_as.min()), max(pnl_naive.max(), pnl_as.max()), 60)

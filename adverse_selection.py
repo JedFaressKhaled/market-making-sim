@@ -1,3 +1,5 @@
+"""Adverse-selection experiment: mean PnL of both strategies vs price impact kappa, compared with theory."""
+
 import matplotlib.pyplot as plt
 import numpy as np
 import simulator as sim

@@ -1,6 +1,9 @@
+"""Market-making simulators: a naive fixed-spread quoter and the Avellaneda-Stoikov strategy."""
+
 import numpy as np
 
 def simulate_naive(delta, kappa=0, s0=100, T=1, dt=0.005, sigma=2, A=140, k=1.5, seed=None):
+    """Simulate a market maker quoting mid +/- delta; kappa is the price impact per fill (adverse selection)."""
     rng = np.random.default_rng(seed)
     n_steps = int(round(T/dt))
     Z = rng.standard_normal(n_steps)
@@ -37,6 +40,7 @@ def simulate_naive(delta, kappa=0, s0=100, T=1, dt=0.005, sigma=2, A=140, k=1.5,
     return {"t": t, "mid": mid, "bid": bid, "ask": ask, "q": q, "cash": cash, "pnl": pnl} 
 
 def simulate_as(gamma, kappa=0, s0=100, T=1, dt=0.005, sigma=2, A=140, k=1.5, seed=None):
+    """Simulate the Avellaneda-Stoikov strategy with risk aversion gamma; kappa is the price impact per fill."""
     rng = np.random.default_rng(seed)
     n_steps = int(round(T/dt))
     Z = rng.standard_normal(n_steps)
